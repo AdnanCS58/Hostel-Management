@@ -1,0 +1,133 @@
+/* =========================================================
+   Smart Hostel Management System — Theme
+   White + Dark Blue + Emerald Green
+   ========================================================= */
+
+:root {
+  --hms-navy: #0f1f3d;
+  --hms-navy-light: #16294f;
+  --hms-emerald: #10b981;
+  --hms-emerald-dark: #059669;
+  --hms-bg: #f4f6f9;
+  --hms-card-radius: 14px;
+  --hms-shadow: 0 4px 20px rgba(15, 31, 61, 0.06);
+}
+
+body {
+  background: var(--hms-bg);
+  font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+  color: #1f2937;
+}
+
+/* ---------- Auth pages ---------- */
+.auth-body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--hms-navy) 0%, #1c3a6e 45%, var(--hms-emerald-dark) 130%);
+  padding: 24px;
+}
+.auth-wrapper { width: 100%; max-width: 440px; }
+.auth-card { border-radius: 18px; }
+.auth-logo {
+  width: 56px; height: 56px; margin: 0 auto;
+  background: var(--hms-emerald);
+  color: #fff; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+}
+.otp-input { letter-spacing: 10px; font-size: 1.6rem; font-weight: 700; }
+.demo-creds { background: #ecfdf5; border: 1px dashed #10b981; }
+
+/* ---------- Dashboard shell ---------- */
+.hms-sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background: var(--hms-navy);
+  color: #cbd5e1;
+  position: fixed;
+  top: 0; left: 0;
+  transition: transform .25s ease;
+  z-index: 1030;
+}
+.hms-sidebar .brand {
+  padding: 22px 20px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.hms-sidebar .brand i { color: var(--hms-emerald); font-size: 1.6rem; }
+.hms-sidebar .nav-link {
+  color: #b9c3d6;
+  padding: 11px 20px;
+  border-left: 3px solid transparent;
+  font-size: .92rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.hms-sidebar .nav-link:hover { background: rgba(255,255,255,.05); color: #fff; }
+.hms-sidebar .nav-link.active {
+  background: rgba(16,185,129,.15);
+  color: #fff;
+  border-left-color: var(--hms-emerald);
+  font-weight: 600;
+}
+.hms-sidebar .nav-section-title {
+  font-size: .7rem; text-transform: uppercase; letter-spacing: .08em;
+  color: #64748b; padding: 16px 20px 6px;
+}
+
+.hms-content { margin-left: 260px; min-height: 100vh; }
+.hms-topbar {
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 1020;
+}
+.hms-main { padding: 24px; }
+
+@media (max-width: 991.98px) {
+  .hms-sidebar { transform: translateX(-100%); }
+  .hms-sidebar.show { transform: translateX(0); }
+  .hms-content { margin-left: 0; }
+}
+
+/* ---------- Cards / Stats ---------- */
+.stat-card {
+  border: none;
+  border-radius: var(--hms-card-radius);
+  box-shadow: var(--hms-shadow);
+  padding: 20px;
+  background: #fff;
+}
+.stat-card .stat-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; color: #fff;
+}
+.stat-card .stat-value { font-size: 1.6rem; font-weight: 700; color: var(--hms-navy); }
+.stat-card .stat-label { color: #6b7280; font-size: .85rem; }
+
+.bg-navy { background: var(--hms-navy) !important; }
+.bg-emerald { background: var(--hms-emerald) !important; }
+.text-emerald { color: var(--hms-emerald) !important; }
+
+.card { border: none; border-radius: var(--hms-card-radius); box-shadow: var(--hms-shadow); }
+.card-header { background: #fff; border-bottom: 1px solid #f0f1f4; font-weight: 600; border-radius: var(--hms-card-radius) var(--hms-card-radius) 0 0 !important; }
+
+.btn-success { background: var(--hms-emerald); border-color: var(--hms-emerald); }
+.btn-success:hover { background: var(--hms-emerald-dark); border-color: var(--hms-emerald-dark); }
+.btn-outline-success { color: var(--hms-emerald); border-color: var(--hms-emerald); }
+.btn-outline-success:hover { background: var(--hms-emerald); }
+
+/* ---------- Dark mode ---------- */
+body.dark-mode { background: #0b1220; color: #dbe2ef; }
+body.dark-mode .card, body.dark-mode .hms-topbar, body.dark-mode .stat-card { background: #131c30; color: #dbe2ef; }
+body.dark-mode .card-header { background: #131c30; border-color: #1e293b; }
+body.dark-mode .table { color: #dbe2ef; }
+body.dark-mode .text-muted { color: #8592ab !important; }
+
+/* ---------- Misc ---------- */
+.avatar-sm { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.table thead th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: #6b7280; border-top: none; }
+.badge { font-weight: 500; padding: .4em .7em; }
